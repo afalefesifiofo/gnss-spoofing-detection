@@ -2,7 +2,7 @@
 
 Research pipeline for detecting GPS/GNSS spoofing in maritime and receiver-measurement data. The project compares classical machine-learning, anomaly-detection, physics-based, hybrid, and deep-learning approaches, with special emphasis on leakage-resistant evaluation and cross-dataset generalization.
 
-> **Repository status:** This GitHub repository currently contains this README only. The source code, configuration files, datasets, trained models, and reports described below are not yet checked into this repository. The commands in this document apply once the project source tree and required data are available locally.
+> **Data availability:** This repository contains the pipeline source, configurations, tests, reports, notebooks, trained models, and experiment results. Raw dataset files and generated epoch-level train/validation/test tables are excluded. Download the source datasets from their original records and place them in the configured paths before running the pipeline.
 
 ## What this project studies
 

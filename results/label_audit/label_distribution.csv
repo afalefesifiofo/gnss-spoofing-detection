@@ -1,0 +1,11 @@
+dataset,raw_label,model_label,count,status
+MARSIM (Dataset A),0 (authentic),0,135000,CONFIRMED
+MARSIM (Dataset A),1 (spoofed t>60s),1,43750,CONFIRMED
+Android GNSS (Dataset B),0 (clean / pre-12:48:23 UTC),0,14894,CONFIRMED
+Android GNSS (Dataset B),1 (spoof >=12:48:23 UTC),1,4703,CONFIRMED
+Android GNSS (Dataset B),-1 (pre-GPS-lock 2025 wall-clock),-1,0,EXCLUDED_UNCERTAIN
+Local PX4 (Clean.xlsx + Attack.xlsx),None (filename only),-1,27906,EXCLUDED_UNVERIFIED
+Aissou 2022 2D (Auxiliary),Output=0,0,397825,AUXILIARY_HAS_CONFLICTS
+Aissou 2022 2D (Auxiliary),Output=1,1,36458,AUXILIARY_NUMERIC_ONLY
+Aissou 2022 2D (Auxiliary),Output=2,2,44232,AUXILIARY_NUMERIC_ONLY
+Aissou 2022 2D (Auxiliary),Output=3,3,32015,AUXILIARY_NUMERIC_ONLY

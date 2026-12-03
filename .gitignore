@@ -1,0 +1,21 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Raw and locally prepared dataset data are not stored in this repository.
+datasets/marsim_raw/
+datasets/android_gnss_raw/
+datasets/rich_dataset/
+datasets/small_dataset/
+datasets/aissou_raw/
+/A DATASET for GPS Spoofing Detection on Unmanned Aerial System/
+
+# Local data workbooks, archives, and reference publications.
+*.xlsx
+*.zip
+*.tar
+*.tar.gz
+*.tar.bz2
+*.pdf

@@ -1,0 +1,204 @@
+{
+  "audit_gate_passed": true,
+  "primary_datasets": {
+    "dataset_a_rich": {
+      "dataset": "MARSIM (Dataset A)",
+      "ground_truth_status": "CONFIRMED",
+      "label_type": "binary (0=authentic, 1=spoofed) + 4-class scenario metadata (unspoofed, A1, A2, A3)",
+      "total_rows": 178750,
+      "confirmed_rows": 178750,
+      "excluded_rows": 0,
+      "excluded_reasons": {},
+      "json_metadata_mismatches": 0,
+      "duplicate_epoch_keys": 0,
+      "conflicting_feature_groups": 0,
+      "inconsistent_transition_scenarios": [],
+      "class_counts": {
+        "0": 135000,
+        "1": 43750
+      },
+      "attacker_type_counts": {
+        "A1": 59750,
+        "A2": 59500,
+        "A3": 59500
+      },
+      "physical_transition_verification": {
+        "pre_60s_cn0_mean": 46.56601589667164,
+        "post_60s_cn0_mean": 48.94562701298702,
+        "pre_60s_speed_mean_mps": 10.476287147722669,
+        "post_60s_speed_mean_mps": 11.104644727616002
+      },
+      "leakage_risks_mitigated": [
+        "scenario_uid",
+        "filename",
+        "file_label",
+        "stratum",
+        "attacker_type",
+        "t_rel_s",
+        "epoch_idx",
+        "utc_sec",
+        "label",
+        "label_verified",
+        "rx0_lat_deg",
+        "rx0_lon_deg",
+        "rx1_lat_deg",
+        "rx1_lon_deg"
+      ],
+      "audit_passed": true
+    },
+    "dataset_b_small": {
+      "dataset": "Android GNSS (Dataset B)",
+      "ground_truth_status": "CONFIRMED (after excluding pre-lock wall-clock epochs)",
+      "label_type": "binary (0=authentic TEXBAT RF, 1=authentic + Skydel spoofing RF)",
+      "total_rows": 19597,
+      "confirmed_rows": 19597,
+      "excluded_rows": 0,
+      "excluded_reasons": {
+        "pre_gps_lock_wall_clock_timestamps": 0
+      },
+      "duplicate_epoch_keys": 0,
+      "inconsistent_transition_runs": [],
+      "early_terminating_spoof_runs": [],
+      "devices_without_pvt_capture_rf_only_cn0_shift": [
+        "pixel6",
+        "samsung"
+      ],
+      "class_counts": {
+        "0": 14894,
+        "1": 4703
+      },
+      "device_class_counts": {
+        "10T": {
+          "0": 2017,
+          "1": 643
+        },
+        "n10": {
+          "0": 2004,
+          "1": 642
+        },
+        "nord": {
+          "0": 1726,
+          "1": 624
+        },
+        "oppo": {
+          "0": 2014,
+          "1": 627
+        },
+        "pixel4": {
+          "0": 1905,
+          "1": 619
+        },
+        "pixel5": {
+          "0": 1988,
+          "1": 633
+        },
+        "pixel6": {
+          "0": 1925,
+          "1": 751
+        },
+        "samsung": {
+          "0": 1315,
+          "1": 164
+        }
+      },
+      "leakage_risks_mitigated": [
+        "scenario_uid",
+        "filename",
+        "device_id",
+        "device_model",
+        "scenario",
+        "run_number",
+        "t_rel_s",
+        "epoch_utc_ms",
+        "epoch_idx",
+        "label",
+        "label_verified",
+        "lat_deg",
+        "lon_deg",
+        "alt_m"
+      ],
+      "audit_passed": true
+    }
+  },
+  "auxiliary_local_datasets": {
+    "aissou_2022": {
+      "dataset": "Aissou (2022) Mendeley Local Collection",
+      "ground_truth_status": "PARTIALLY_CONFIRMED_WITH_CAVEATS (2D Output verified numeric; 1/2/3 attack-name mapping unverified; 3D Output=0 overloaded with zero padding)",
+      "role": "Audited local auxiliary collection (not combined with maritime Dataset A)",
+      "2d_simplified": {
+        "total_rows": 510530,
+        "class_counts": {
+          "0": 397825,
+          "1": 36458,
+          "2": 44232,
+          "3": 32015
+        },
+        "exact_duplicate_rows": 31218,
+        "conflicting_label_groups_all_13_features": 4385,
+        "conflicting_label_groups_10_physical_features": 4385,
+        "conflicting_label_rows_10_physical_features": 8770,
+        "cn0_zero_rows": 237,
+        "missing_values": 0,
+        "rx_tow_spearman_leakage_note": "PRN, RX, TOW identify recording sessions; random splits leak adjacent 50 Hz samples."
+      },
+      "3d_8_channels": {
+        "total_rows": 158175,
+        "all_zero_rows": 41381,
+        "channel_output_slot_counts": {
+          "0": 1135645,
+          "1": 41780,
+          "2": 44232,
+          "3": 43743
+        },
+        "overloading_finding": "Output=0 is assigned both to authentic locked channels and unlocked/all-zero padding slots."
+      }
+    },
+    "px4_clean_attack": {
+      "dataset": "Local PX4 Telemetry (Clean.xlsx & Attack.xlsx)",
+      "ground_truth_status": "UNVERIFIED_FILE_LEVEL",
+      "excluded_from_primary_supervised_eval": true,
+      "exclusion_reason": "No per-row ground-truth label column exists (jamming_state=0, fix_type=3, selected=0 everywhere). Filenames imply file-level Clean vs Attack without published ground-truth confirmation of attack type (spoofing vs jamming) or active attack intervals. Concatenated boot sessions and systematic timestamp shifts (Clean 69-729s vs Attack 240-3500s) introduce severe session leakage.",
+      "files": {
+        "Clean.xlsx": {
+          "total_rows": 14207,
+          "sheets": 9,
+          "sheets_with_backward_timestamp_jumps": 9,
+          "timestamp_sec_range": [
+            68.9,
+            729.4
+          ],
+          "unique_jamming_state": [
+            0
+          ],
+          "unique_fix_type": [
+            3
+          ],
+          "unique_selected": [
+            0
+          ],
+          "heading_all_nan": true
+        },
+        "Attack.xlsx": {
+          "total_rows": 13699,
+          "sheets": 9,
+          "sheets_with_backward_timestamp_jumps": 5,
+          "timestamp_sec_range": [
+            239.9,
+            3499.5
+          ],
+          "unique_jamming_state": [
+            0
+          ],
+          "unique_fix_type": [
+            3
+          ],
+          "unique_selected": [
+            0
+          ],
+          "heading_all_nan": true
+        }
+      },
+      "total_rows": 27906
+    }
+  }
+}

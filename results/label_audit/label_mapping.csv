@@ -1,0 +1,9 @@
+dataset,raw_field,raw_value,model_label,semantic_meaning,verification_status
+MARSIM (Dataset A),dataset.json label + t_rel_s,unspoofed OR (spoofed & t<=60s),0,Authentic NMEA-0183 maritime navigation,CONFIRMED
+MARSIM (Dataset A),dataset.json label + t_rel_s,spoofed & t>60s (A1/A2/A3),1,Spoofed NMEA-0183 navigation (Replay/Meaconing/Simulator),CONFIRMED
+Android GNSS (Dataset B),scenario + UnixTimeMillis,clean OR (spoof & utc < 1966942103000),0,Authentic TEXBAT L1 RF,CONFIRMED
+Android GNSS (Dataset B),scenario + UnixTimeMillis,spoof & utc >= 1966942103000,1,Authentic + Skydel spoofing RF (+25 dB),CONFIRMED
+Android GNSS (Dataset B),UnixTimeMillis,utc < 1900000000000,-1,Pre-GPS-lock wall-clock epoch,EXCLUDED
+Aissou 2022 2D (Auxiliary),Output,0,0,Authentic GPS tracking,CONFIRMED_AFTER_DEDUP
+Aissou 2022 2D (Auxiliary),Output,"1, 2, 3",1,Simulated spoofing classes (1/2/3 name mapping unverified),NUMERIC_ONLY
+Local PX4 (Clean/Attack),None (jamming_state=0),filename Clean vs Attack,-1,Unverified file-level telemetry,UNVERIFIED_EXCLUDED

@@ -1,0 +1,58 @@
+dataset_name: rich_dataset
+display_name: "MARSIM Maritime GPS Spoofing Dataset (Dataset A)"
+source_doi: "10.5281/zenodo.8202936"
+paper_doi: "10.3390/jmse11050928"
+license: "CC BY 4.0"
+raw_dir: "datasets/marsim_raw/extracted/dataset"
+raw_tar_path: "datasets/marsim_raw/dataset.tar.bz2"
+output_dir: "datasets/rich_dataset"
+models_dir: "models/rich_dataset"
+results_dir: "results/rich_dataset"
+
+sampling:
+  sampling_hz: 1.0
+  # Stratified uniform sampling across the 19x19 parameter space for each (attacker_type, file_label)
+  # 250 scenarios per stratum * 6 strata = 1,500 independent scenarios (~181,500 1-Hz epochs)
+  max_scenarios_per_stratum: 250
+  random_seed: 42
+  attack_onset_sec_exclusive: 60.0  # dt <= 60.0 is authentic (0); dt > 60.0 is spoofed (1) in spoofed files
+
+splitting:
+  group_col: "scenario_uid"
+  stratify_col: "stratum"
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  random_seed: 42
+
+features:
+  # All causal features computed strictly without future leakage
+  window_sizes: [5, 15]
+  sequence_length: 20
+  sequence_stride: 1
+  drop_warmup_rows: false
+  leakage_blocklist:
+    - "scenario_uid"
+    - "filename"
+    - "file_label"
+    - "stratum"
+    - "attacker_type"
+    - "t_rel_s"
+    - "epoch_idx"
+    - "utc_sec"
+    - "label"
+    - "label_verified"
+    - "rx0_lat_deg"
+    - "rx0_lon_deg"
+    - "rx1_lat_deg"
+    - "rx1_lon_deg"
+
+training:
+  random_seed: 42
+  max_dl_epochs: 30
+  batch_size: 256
+  early_stopping_patience: 6
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  dl_train_max_sequences: 60000
+  dl_val_max_sequences: 20000

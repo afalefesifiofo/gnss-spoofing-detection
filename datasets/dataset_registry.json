@@ -1,0 +1,189 @@
+{
+  "dataset_a_rich": {
+    "name": "MARSIM Maritime GPS Spoofing Dataset (Dataset A)",
+    "source_doi": "10.5281/zenodo.8202936",
+    "paper_doi": "10.3390/jmse11050928",
+    "license": "CC BY 4.0",
+    "rows": 178750,
+    "spoofed_rows": 43750,
+    "authentic_rows": 135000,
+    "scenarios": 1500,
+    "sampling_hz": 1.0,
+    "missing_values": 66000,
+    "csv_path": "datasets/rich_dataset/marsim_epochs.csv"
+  },
+  "dataset_b_small": {
+    "name": "Android GNSS Raw Measurements in Spoofing Environments (Dataset B)",
+    "source_doi": "10.5281/zenodo.22289148",
+    "license": "CC BY 4.0 / Apache 2.0",
+    "rows": 19597,
+    "spoofed_rows": 4703,
+    "authentic_rows": 14894,
+    "unverified_rows": 0,
+    "devices": 8,
+    "runs": 48,
+    "sampling_hz": 1.0,
+    "missing_values": 22861,
+    "csv_path": "datasets/small_dataset/android_epochs.csv"
+  },
+  "auxiliary_local_px4": {
+    "Clean.xlsx": {
+      "total_rows": 14207,
+      "sheets": [
+        {
+          "sheet": "20m stat",
+          "rows": 1703,
+          "cols": 27
+        },
+        {
+          "sheet": "50m stat",
+          "rows": 1744,
+          "cols": 27
+        },
+        {
+          "sheet": "70m stat",
+          "rows": 1685,
+          "cols": 27
+        },
+        {
+          "sheet": "20m dyn1",
+          "rows": 1826,
+          "cols": 27
+        },
+        {
+          "sheet": "50m dyn1",
+          "rows": 1980,
+          "cols": 27
+        },
+        {
+          "sheet": "70m dyn1",
+          "rows": 2000,
+          "cols": 27
+        },
+        {
+          "sheet": "20m dyn2",
+          "rows": 994,
+          "cols": 27
+        },
+        {
+          "sheet": "50m dyn2",
+          "rows": 1069,
+          "cols": 27
+        },
+        {
+          "sheet": "70m dyn2",
+          "rows": 1206,
+          "cols": 27
+        }
+      ],
+      "columns": [
+        "timestamp",
+        "time_utc_usec",
+        "lat",
+        "lon",
+        "alt",
+        "alt_ellipsoid",
+        "s_variance_m_s",
+        "c_variance_rad",
+        "eph",
+        "epv",
+        "hdop",
+        "vdop",
+        "noise_per_ms",
+        "jamming_indicator",
+        "vel_m_s",
+        "vel_n_m_s",
+        "vel_e_m_s",
+        "vel_d_m_s",
+        "cog_rad",
+        "timestamp_time_relative",
+        "heading",
+        "heading_offset",
+        "fix_type",
+        "jamming_state",
+        "vel_ned_valid",
+        "satellites_used",
+        "selected"
+      ]
+    },
+    "Attack.xlsx": {
+      "total_rows": 13699,
+      "sheets": [
+        {
+          "sheet": "20m static",
+          "rows": 1716,
+          "cols": 27
+        },
+        {
+          "sheet": "50m static",
+          "rows": 1720,
+          "cols": 27
+        },
+        {
+          "sheet": "70m static",
+          "rows": 1716,
+          "cols": 27
+        },
+        {
+          "sheet": "20m dyn1",
+          "rows": 1835,
+          "cols": 27
+        },
+        {
+          "sheet": "50m dyn1",
+          "rows": 1890,
+          "cols": 27
+        },
+        {
+          "sheet": "70m dyn1",
+          "rows": 1823,
+          "cols": 27
+        },
+        {
+          "sheet": "20m dyn2",
+          "rows": 898,
+          "cols": 27
+        },
+        {
+          "sheet": "50m dyn2",
+          "rows": 905,
+          "cols": 27
+        },
+        {
+          "sheet": "70m dyn2",
+          "rows": 1196,
+          "cols": 27
+        }
+      ],
+      "columns": [
+        "timestamp",
+        "time_utc_usec",
+        "lat",
+        "lon",
+        "alt",
+        "alt_ellipsoid",
+        "s_variance_m_s",
+        "c_variance_rad",
+        "eph",
+        "epv",
+        "hdop",
+        "vdop",
+        "noise_per_ms",
+        "jamming_indicator",
+        "vel_m_s",
+        "vel_n_m_s",
+        "vel_e_m_s",
+        "vel_d_m_s",
+        "cog_rad",
+        "timestamp_time_relative",
+        "heading",
+        "heading_offset",
+        "fix_type",
+        "jamming_state",
+        "vel_ned_valid",
+        "satellites_used",
+        "selected"
+      ]
+    }
+  }
+}

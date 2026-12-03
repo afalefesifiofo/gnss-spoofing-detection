@@ -1,0 +1,50 @@
+dataset_name: small_dataset
+display_name: "Android GNSS Raw Measurements in Spoofing Environments (Dataset B)"
+source_doi: "10.5281/zenodo.22289148"
+license: "CC BY 4.0 / Apache 2.0"
+raw_dir: "datasets/android_gnss_raw/extracted/Android_GNSS_Raw_Measurements_in_Spoofing_Environements"
+output_dir: "datasets/small_dataset"
+models_dir: "models/small_dataset"
+results_dir: "results/small_dataset"
+
+sampling:
+  sampling_hz: 1.0
+  spoof_onset_utc_ms: 1966942103000  # 12:48:23 UTC (4 min after 12:44:23 UTC scenario start)
+  min_valid_utc_ms: 1900000000000    # Excludes pre-lock 2025 wall-clock epochs before GPS lock
+  random_seed: 42
+
+splitting:
+  group_col: "device_id"
+  # 8 independent physical receivers: 5 train / 1 val / 2 test (zero receiver overlap)
+  train_groups: ["10T", "n10", "nord", "oppo", "samsung"]
+  val_groups: ["pixel5"]
+  test_groups: ["pixel4", "pixel6"]
+  random_seed: 42
+
+features:
+  window_sizes: [5, 15]
+  sequence_length: 20
+  sequence_stride: 1
+  leakage_blocklist:
+    - "scenario_uid"
+    - "filename"
+    - "device_id"
+    - "device_model"
+    - "scenario"
+    - "run_number"
+    - "t_rel_s"
+    - "epoch_utc_ms"
+    - "epoch_idx"
+    - "label"
+    - "label_verified"
+    - "lat_deg"
+    - "lon_deg"
+    - "alt_m"
+
+training:
+  random_seed: 42
+  max_dl_epochs: 40
+  batch_size: 128
+  early_stopping_patience: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
